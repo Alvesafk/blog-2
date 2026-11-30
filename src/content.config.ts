@@ -11,7 +11,6 @@ const posts = defineCollection({
 			createdAt: z.coerce.date(),
 			updatedAt: z.coerce.date().optional(),
 			tags: z.array(z.string()),
-			imgURL: z.string(),
 		}),
 });
 
