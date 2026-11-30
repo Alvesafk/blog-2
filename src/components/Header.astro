@@ -25,7 +25,7 @@ const edition = lastPostDate.toLocaleDateString('en-us', {
 		<span>Vol. I &middot; No. {issue}</span>
 		<nav class="flex gap-6">
 			<Link path="/" aria-current={current(path === '/')}>Home</Link>
-			<Link path="/post" aria-current={current(path.startsWith('/post'))}>Posts</Link>
+			<Link path="/post" aria-current={current(path.startsWith('/post') || path.startsWith('/tag'))}>Posts</Link>
 		</nav>
 		<time datetime={lastPostDate.toISOString()}>{edition}</time>
 	</div>
