@@ -11,13 +11,6 @@ const [lead, ...others] = (await getCollection('posts')).sort(
 	(a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf(),
 );
 
-const today = new Date().toLocaleDateString('en-us', {
-	weekday: 'long',
-	year: 'numeric',
-	month: 'long',
-	day: 'numeric',
-});
-
 const links = [
 	{ label: 'Github', path: 'https://github.com/Alvesafk', target: '_blank' },
 	{ label: 'Email', path: 'mailto:migueldealmeidaalves55@gmail.com' },
@@ -33,13 +26,7 @@ const tech = [
 
 <Public pageTitle="Home Page">
 	<div class="max-w-5xl mx-auto px-4 pb-12">
-		<div class="flex flex-wrap justify-between gap-2 border-y-4 border-double border-mauve-900 py-1 text-xs uppercase tracking-widest">
-			<span>Vol. I &middot; No. {others.length + 1}</span>
-			<span>{today}</span>
-			<span>Free of charge</span>
-		</div>
-
-		<div class="grid gap-8 py-6 md:grid-cols-3 md:divide-x md:divide-mauve-300">
+		<div class="grid gap-8 pb-6 md:grid-cols-3 md:divide-x md:divide-mauve-300">
 			<article class="md:col-span-2 md:pr-8">
 				<p class="text-xs uppercase tracking-widest text-sky-700">Latest edition</p>
 				<a href={`/post/${lead.id}`} class="group block">
