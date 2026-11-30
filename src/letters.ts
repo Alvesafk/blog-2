@@ -1,0 +1,50 @@
+import {
+	collection,
+	doc,
+	getDocs,
+	getFirestore,
+	limit,
+	orderBy,
+	query,
+	serverTimestamp,
+	Timestamp,
+	writeBatch,
+} from "firebase/firestore/lite";
+
+import { app } from "./firebase";
+
+export const AUTHOR_MAX = 40;
+export const CONTENT_MAX = 1000;
+
+export interface Letter {
+	author: string;
+	content: string;
+	createdAt: Date;
+}
+
+const db = getFirestore(app);
+const letters = (slug: string) => collection(db, "posts", slug, "comments");
+
+export async function loadLetters(slug: string): Promise<Letter[]> {
+	const snapshot = await getDocs(query(letters(slug), orderBy("createdAt"), limit(100)));
+	return snapshot.docs.map((entry) => {
+		const data = entry.data();
+		return {
+			author: String(data.author),
+			content: String(data.content),
+			createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toDate() : new Date(),
+		};
+	});
+}
+
+// Signs in anonymously, then writes the letter with its rate limit stamp.
+export async function sendLetter(slug: string, author: string, content: string) {
+	const { getAuth, signInAnonymously } = await import("firebase/auth");
+	const auth = getAuth(app);
+	const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
+
+	const batch = writeBatch(db);
+	batch.set(doc(letters(slug)), { author, content, uid: user.uid, createdAt: serverTimestamp() });
+	batch.set(doc(db, "lastComment", user.uid), { at: serverTimestamp() });
+	await batch.commit();
+}
