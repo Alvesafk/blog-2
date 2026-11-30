@@ -7,8 +7,17 @@
 
 		<div class="md:pl-4">
 			<h2 class="text-lg uppercase">The Web of Lies</h2>
-			<p class="italic">This page loaded in # seconds, wows!</p>
+			<p class="italic">Printed in <span id="print-time">--</span> seconds</p>
 		</div>
 	</div>
 	<p class="mt-4 border-t border-mauve-300 pt-2 text-center text-xs uppercase tracking-widest">Printed on the web &middot; Alves's Blog</p>
 </footer>
+
+<script>
+	// Navigation entry: from request start to load event end.
+	new PerformanceObserver((list) => {
+		const [entry] = list.getEntries();
+		const target = document.getElementById('print-time');
+		if (entry && target) target.textContent = (entry.duration / 1000).toFixed(2);
+	}).observe({ type: 'navigation', buffered: true });
+</script>
