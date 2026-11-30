@@ -1,15 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 
 import Public from '../layouts/Public.astro';
 import Link from '../components/Link.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import homeImage from '../assets/img/home.jpeg';
+import { getPosts } from '../posts';
 
-const [lead, ...others] = (await getCollection('posts')).sort(
-	(a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf(),
-);
+const [lead, ...others] = await getPosts();
 
 const links = [
 	{ label: 'Github', path: 'https://github.com/Alvesafk', target: '_blank' },

@@ -1,13 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
-
 import Public from '../../layouts/Public.astro';
 
 import FormattedDate from '../../components/FormattedDate.astro';
+import { getPosts } from '../../posts';
 
-const posts = (await getCollection('posts')).sort(
-	(a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf(),
-);
+const posts = await getPosts();
 ---
 
 <Public pageTitle='Posts'>
