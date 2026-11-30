@@ -1,11 +1,11 @@
 ---
-interface Props {
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
 	path: string;
-	class?: string;
-	target?: string;
 }
 
-const { path, class: className, target } = Astro.props;
+const { path, class: className, ...attrs } = Astro.props;
 ---
 
-<a href={path} target={target} class:list={[className, "text-mauve-900 hover:text-sky-700 duration-200 hover:underline transition-all"]}><slot/></a>
+<a href={path} {...attrs} class:list={[className, "text-mauve-900 hover:text-sky-700 duration-200 hover:underline transition-all aria-[current=page]:text-sky-700 aria-[current=page]:underline"]}><slot/></a>

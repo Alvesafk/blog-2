@@ -4,6 +4,8 @@ import Link from '../components/Link.astro';
 
 const posts = await getPosts();
 const issue = posts.length;
+const path = Astro.url.pathname;
+const current = (active: boolean) => (active ? 'page' : undefined);
 const lastPostDate = posts[0].data.createdAt;
 
 const edition = lastPostDate.toLocaleDateString('en-us', {
@@ -22,8 +24,8 @@ const edition = lastPostDate.toLocaleDateString('en-us', {
 	<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-y-4 border-double border-mauve-900 py-1 text-xs uppercase tracking-widest">
 		<span>Vol. I &middot; No. {issue}</span>
 		<nav class="flex gap-6">
-			<Link path="/">Home</Link>
-			<Link path="/post">Posts</Link>
+			<Link path="/" aria-current={current(path === '/')}>Home</Link>
+			<Link path="/post" aria-current={current(path.startsWith('/post'))}>Posts</Link>
 		</nav>
 		<time datetime={lastPostDate.toISOString()}>{edition}</time>
 	</div>
