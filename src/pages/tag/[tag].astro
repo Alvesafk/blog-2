@@ -1,0 +1,25 @@
+---
+import Public from '../../layouts/Public.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, tagSlug, type Post } from '../../posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag: tagSlug(tag) },
+		props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+	}));
+}
+
+interface Props {
+	tag: string;
+	posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Public pageTitle={tag}>
+	<PostList title={tag} subtitle={`Every edition filed under ${tag}.`} posts={posts} />
+</Public>

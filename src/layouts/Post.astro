@@ -1,5 +1,5 @@
 ---
-import type { Post } from '../posts';
+import { tagSlug, type Post } from '../posts';
 
 import Public from '../layouts/Public.astro';
 
@@ -13,7 +13,9 @@ const { title, description, createdAt, updatedAt, tags, readTime } = Astro.props
 <Public pageTitle={title} description={description} type="article">
 	<article class="max-w-3xl mx-auto px-4 pb-12">
 		<a href="/post" class="text-xs uppercase tracking-widest hover:text-sky-700 hover:underline">&larr; The Archive</a>
-		<p class="mt-4 text-xs uppercase tracking-widest text-sky-700">{tags.join(' · ')}</p>
+		<p class="mt-4 flex flex-wrap gap-x-3 text-xs uppercase tracking-widest text-sky-700">
+			{tags.map((tag) => <a href={`/tag/${tagSlug(tag)}`} class="hover:underline">{tag}</a>)}
+		</p>
 		<h2 class="mt-1 text-4xl leading-tight md:text-6xl">{title}</h2>
 		<p class="mt-4 border-y border-mauve-900 py-2 text-sm italic">
 			By Alves &middot; <FormattedDate date={createdAt} />

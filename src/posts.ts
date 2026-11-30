@@ -16,3 +16,7 @@ export async function getPosts() {
 }
 
 export type Post = Awaited<ReturnType<typeof getPosts>>[number];
+
+export function tagSlug(tag: string) {
+	return tag.toLowerCase().replace(/\s+/g, "-");
+}
