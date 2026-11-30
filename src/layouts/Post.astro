@@ -4,10 +4,11 @@ import { tagSlug, type Post } from '../posts';
 import Public from '../layouts/Public.astro';
 
 import FormattedDate from '../components/FormattedDate.astro';
+import Letters from '../components/Letters.astro';
 
-type Props = Post['data'];
+type Props = Post['data'] & { slug: string };
 
-const { title, description, createdAt, updatedAt, tags, readTime } = Astro.props;
+const { slug, title, description, createdAt, updatedAt, tags, readTime } = Astro.props;
 ---
 
 <Public pageTitle={title} description={description} type="article">
@@ -26,6 +27,7 @@ const { title, description, createdAt, updatedAt, tags, readTime } = Astro.props
 			<slot />
 		</div>
 		<p class="mt-10 text-center tracking-[1em]">&#10022;&#10022;&#10022;</p>
+		<Letters slug={slug} />
 	</article>
 </Public>
 
