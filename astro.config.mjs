@@ -50,7 +50,7 @@ export default defineConfig({
 			options: {
 				variants: [
 					{
-						src: ["./src/assets/fonts/Advercase-Regular.otf"],
+						src: ["./src/assets/fonts/Advercase-Regular.woff2"],
 					},
 				],
 			},
