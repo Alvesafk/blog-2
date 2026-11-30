@@ -9,17 +9,19 @@ import Footer from '../components/Footer.astro';
 // Tailwind import.
 import "../styles/global.css";
 
-import { SITE_TITLE } from '../consts.ts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 
 interface Props {
 	pageTitle: string;
+	description?: string;
+	type?: 'website' | 'article';
 }
 
-const { pageTitle } = Astro.props;
+const { pageTitle, description = SITE_DESCRIPTION, type = 'website' } = Astro.props;
 ---
 
 <html lang="en">
-	<Head title={`${SITE_TITLE} - ${pageTitle}`}/>
+	<Head title={`${SITE_TITLE} - ${pageTitle}`} description={description} type={type}/>
 	<body class="flex flex-col min-h-screen">
 		<Header />
 		<main class="grow">

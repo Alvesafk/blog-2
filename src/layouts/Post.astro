@@ -7,10 +7,10 @@ import FormattedDate from '../components/FormattedDate.astro';
 
 type Props = Post['data'];
 
-const { title, createdAt, updatedAt, tags, readTime } = Astro.props;
+const { title, description, createdAt, updatedAt, tags, readTime } = Astro.props;
 ---
 
-<Public pageTitle={title}>
+<Public pageTitle={title} description={description} type="article">
 	<article class="max-w-3xl mx-auto px-4 pb-12">
 		<a href="/post" class="text-xs uppercase tracking-widest hover:text-sky-700 hover:underline">&larr; The Archive</a>
 		<p class="mt-4 text-xs uppercase tracking-widest text-sky-700">{tags.join(' · ')}</p>
