@@ -1,6 +1,7 @@
 ---
 import { Font, getImage } from 'astro:assets';
 import homeImage from '../assets/img/home.jpeg';
+import { SITE_TITLE } from '../consts';
 
 interface Props {
 	title: string;
@@ -21,6 +22,7 @@ const ogImage = await getImage({ src: homeImage, format: 'jpg', width: homeImage
 	<meta name="description" content={description}>
 	<link rel="canonical" href={canonical}>
 	<link rel="sitemap" href="/sitemap-index.xml">
+	<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml">
 	<meta property="og:title" content={title}>
 	<meta property="og:description" content={description}>
 	<meta property="og:type" content={type}>
