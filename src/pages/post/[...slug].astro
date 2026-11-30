@@ -1,6 +1,6 @@
 ---
-import { type CollectionEntry, render } from 'astro:content';
-import { getPosts } from '../../posts';
+import { render } from 'astro:content';
+import { getPosts, type Post as PostEntry } from '../../posts';
 import Post from '../../layouts/Post.astro';
 
 export async function getStaticPaths() {
@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 		props: post,
 	}));
 }
-type Props = CollectionEntry<'posts'>;
+type Props = PostEntry;
 
 const post = Astro.props;
 const { Content } = await render(post);
