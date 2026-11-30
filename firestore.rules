@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+	match /databases/{database}/documents {
+		function stamp() {
+			return getAfter(/databases/$(database)/documents/lastComment/$(request.auth.uid));
+		}
+
+		match /posts/{slug}/comments/{id} {
+			allow get: if true;
+			allow list: if request.query.limit <= 100;
+
+			// Comment must be written in the same batch as its lastComment stamp.
+			allow create: if request.auth != null
+				&& request.resource.data.keys().hasOnly(['author', 'content', 'uid', 'createdAt'])
+				&& request.resource.data.author is string
+				&& request.resource.data.author.size() >= 1
+				&& request.resource.data.author.size() <= 40
+				&& request.resource.data.content is string
+				&& request.resource.data.content.size() >= 1
+				&& request.resource.data.content.size() <= 1000
+				&& request.resource.data.uid == request.auth.uid
+				&& request.resource.data.createdAt == request.time
+				&& stamp().data.at == request.time;
+
+			allow update, delete: if false;
+		}
+
+		// One comment per user every 30 seconds.
+		match /lastComment/{uid} {
+			allow read: if false;
+			allow create: if request.auth.uid == uid
+				&& request.resource.data.keys().hasOnly(['at'])
+				&& request.resource.data.at == request.time;
+			allow update: if request.auth.uid == uid
+				&& request.resource.data.keys().hasOnly(['at'])
+				&& request.resource.data.at == request.time
+				&& request.time > resource.data.at + duration.value(30, 's');
+			allow delete: if false;
+		}
+	}
+}
