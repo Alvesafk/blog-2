@@ -1,21 +1,28 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+
 import Public from '../layouts/Public.astro';
 
 import FormattedDate from '../components/FormattedDate.astro';
 
-interface Props {
-	title: string;
-	createdAt: Date;
-}
+type Props = CollectionEntry<'posts'>['data'];
 
-const { title, createdAt } = Astro.props;
+const { title, createdAt, updatedAt, tags, readTime } = Astro.props;
 ---
 
 <Public pageTitle={title}>
-	<div>
-		<a href="/">Home</a>
-		<h2>{title}</h2>
-	</div>
-	<slot/>
-	<div>Posted at <FormattedDate date={createdAt} /></div>
+	<article class="max-w-3xl mx-auto px-4 pb-12">
+		<a href="/post" class="text-xs uppercase tracking-widest hover:text-sky-700 hover:underline">&larr; The Archive</a>
+		<p class="mt-4 text-xs uppercase tracking-widest text-sky-700">{tags.join(' · ')}</p>
+		<h2 class="mt-1 text-4xl leading-tight md:text-6xl">{title}</h2>
+		<p class="mt-4 border-y border-mauve-900 py-2 text-sm italic">
+			By Alves &middot; <FormattedDate date={createdAt} />
+			{updatedAt && <> &middot; Updated <FormattedDate date={updatedAt} /></>}
+			&middot; {readTime} min read
+		</p>
+		<div class="article mt-6">
+			<slot />
+		</div>
+		<p class="mt-10 text-center tracking-[1em]">&#10022;&#10022;&#10022;</p>
+	</article>
 </Public>
