@@ -12,6 +12,7 @@ const [lead, ...others] = await getPosts();
 const links = [
 	{ label: 'Github', path: 'https://github.com/Alvesafk', target: '_blank' },
 	{ label: 'Email', path: 'mailto:migueldealmeidaalves55@gmail.com' },
+	{ label: 'Curriculum', path: '/curriculum.pdf', target: '_blank' },
 ];
 
 const tech = [
@@ -74,7 +75,6 @@ const tech = [
 						{links.map((link) => (
 							<li><Link path={link.path} target={link.target}>{link.label}</Link></li>
 						))}
-						<li>Curriculum</li>
 					</ul>
 				</section>
 
