@@ -11,21 +11,25 @@ const posts = (await getCollection('posts')).sort(
 ---
 
 <Public pageTitle='Posts'>
-	<main>
-		<section>
-			<ul>
-				{posts.map((post) => (
-					<li>
-					<a href={`/post/${post.id}/`}>
-							<h4>{post.data.title}</h4>
-							<p>
-								<FormattedDate date={post.data.createdAt} />
-							</p>
-						</a>
-					</li>
-				))}
-			</ul>
-		</section>
-	</main>
-</Public>
+	<div class="max-w-5xl mx-auto px-4 pb-12">
+		<h2 class="text-center text-3xl uppercase md:text-4xl">The Archive</h2>
+		<p class="mt-1 border-b-2 border-mauve-900 pb-3 text-center text-sm italic">Every edition, from the latest to the first.</p>
 
+		<ul class="grid md:grid-cols-2 md:gap-x-8">
+			{posts.map((post) => (
+				<li class="border-b border-mauve-300 py-5">
+					<a href={`/post/${post.id}/`} class="group block">
+						<p class="text-xs uppercase tracking-widest text-sky-700">
+							<FormattedDate date={post.data.createdAt} />
+						</p>
+						<h3 class="mt-1 text-2xl leading-tight group-hover:text-sky-700 transition-colors duration-200">{post.data.title}</h3>
+						<p class="mt-2 text-justify">{post.data.description}</p>
+						<p class="mt-2 text-xs italic text-mauve-600">
+							{post.data.readTime} min read &middot; {post.data.tags.join(', ')}
+						</p>
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+</Public>
