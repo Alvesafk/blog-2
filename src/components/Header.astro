@@ -2,9 +2,11 @@
 import { getCollection } from 'astro:content';
 import Link from '../components/Link.astro';
 
-const issue = (await getCollection('posts')).length;
+const posts = await getCollection('posts');
+const issue = posts.length;
+const lastPostDate = new Date(Math.max(...posts.map((post) => post.data.createdAt.valueOf())));
 
-const today = new Date().toLocaleDateString('en-us', {
+const edition = lastPostDate.toLocaleDateString('en-us', {
 	weekday: 'long',
 	year: 'numeric',
 	month: 'long',
@@ -23,6 +25,6 @@ const today = new Date().toLocaleDateString('en-us', {
 			<Link path="/">Home</Link>
 			<Link path="/post">Posts</Link>
 		</nav>
-		<span>{today}</span>
+		<time datetime={lastPostDate.toISOString()}>{edition}</time>
 	</div>
 </header>
