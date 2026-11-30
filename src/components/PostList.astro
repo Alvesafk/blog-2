@@ -1,6 +1,7 @@
 ---
 import FormattedDate from './FormattedDate.astro';
-import type { Post } from '../posts';
+import Link from './Link.astro';
+import { getPosts, getTags, type Post } from '../posts';
 
 interface Props {
 	title: string;
@@ -9,11 +10,26 @@ interface Props {
 }
 
 const { title, subtitle, posts } = Astro.props;
+
+const allPosts = await getPosts();
+const sections = [
+	{ name: 'All', path: '/post', count: allPosts.length },
+	...getTags(allPosts).map((tag) => ({ name: tag.name, path: `/tag/${tag.slug}`, count: tag.count })),
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 
 <div class="max-w-5xl mx-auto px-4 pb-12">
 	<h2 class="text-center text-3xl uppercase md:text-4xl">{title}</h2>
 	<p class="mt-1 border-b-2 border-mauve-900 pb-3 text-center text-sm italic">{subtitle}</p>
+
+	<nav aria-label="Sections" class="flex flex-wrap justify-center gap-x-5 gap-y-1 border-b border-mauve-300 py-2 text-xs uppercase tracking-widest">
+		{sections.map((section) => (
+			<Link path={section.path} aria-current={section.path === here ? 'page' : undefined}>
+				{section.name} <span class="text-mauve-500">({section.count})</span>
+			</Link>
+		))}
+	</nav>
 
 	<ul class="grid md:grid-cols-2 md:gap-x-8">
 		{posts.map((post) => (
