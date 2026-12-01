@@ -33,13 +33,9 @@
 		--color-code: var(--color-mauve-900);
 	}
 
-	/* Hidden scrollbar so pages don't shift between transitions. */
+	/* Reserve the scrollbar space so pages don't shift between transitions. */
 	html {
-		scrollbar-width: none;
-	}
-
-	html::-webkit-scrollbar {
-		display: none;
+		scrollbar-gutter: stable;
 	}
 
 	body {
