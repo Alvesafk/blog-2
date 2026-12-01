@@ -42,10 +42,16 @@ const edition = lastPostDate.toLocaleDateString('en-us', {
 
 <script>
 	// Flip the theme and save the choice.
-	document.querySelector('[data-theme-toggle]')!.addEventListener('click', () => {
+	const toggle = () => {
 		const dark = document.documentElement.classList.toggle('dark');
 		try {
 			localStorage.setItem('theme', dark ? 'dark' : 'light');
 		} catch {}
+	};
+
+	// Cross-fade between themes where supported.
+	document.querySelector('[data-theme-toggle]')!.addEventListener('click', () => {
+		if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return toggle();
+		document.startViewTransition(toggle);
 	});
 </script>
