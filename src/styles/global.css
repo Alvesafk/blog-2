@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
 	--font-text: var(--font-libron);
 	--font-display: var(--font-advercase);
@@ -18,6 +20,19 @@
 }
 
 @layer base {
+	/* Set on <html> by the script in Head.astro. */
+	.dark {
+		color-scheme: dark;
+		--color-paper: var(--color-mauve-950);
+		--color-ink: var(--color-mauve-300);
+		--color-ink-strong: var(--color-mauve-100);
+		--color-rule: var(--color-mauve-800);
+		--color-muted: var(--color-mauve-400);
+		--color-faint: var(--color-mauve-400);
+		--color-accent: var(--color-sky-400);
+		--color-code: var(--color-mauve-900);
+	}
+
 	body {
 		font-family: var(--font-text);
 		background-color: var(--color-paper);

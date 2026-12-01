@@ -18,6 +18,23 @@ const ogImage = await getImage({ src: homeImage, format: 'jpg', width: homeImage
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script is:inline>
+		// Apply the saved or system theme before first paint.
+		(() => {
+			const media = matchMedia('(prefers-color-scheme: dark)');
+			const apply = () => {
+				let theme;
+				try {
+					theme = localStorage.getItem('theme');
+				} catch {}
+				if (theme !== 'light' && theme !== 'dark') theme = media.matches ? 'dark' : 'light';
+				document.documentElement.classList.toggle('dark', theme === 'dark');
+			};
+			apply();
+			// Follow the system while no choice is saved.
+			media.addEventListener('change', apply);
+		})();
+	</script>
 	<title>{title}</title>
 	<meta name="description" content={description}>
 	<link rel="canonical" href={canonical}>
