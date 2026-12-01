@@ -8,4 +8,4 @@ interface Props extends HTMLAttributes<'a'> {
 const { path, class: className, ...attrs } = Astro.props;
 ---
 
-<a href={path} {...attrs} class:list={[className, "text-mauve-900 hover:text-sky-700 duration-200 hover:underline transition-all aria-[current=page]:text-sky-700 aria-[current=page]:underline"]}><slot/></a>
+<a href={path} {...attrs} class:list={[className, "text-ink-strong hover:text-accent duration-200 hover:underline transition-all aria-[current=page]:text-accent aria-[current=page]:underline"]}><slot/></a>

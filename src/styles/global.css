@@ -5,16 +5,24 @@
 	--font-display: var(--font-advercase);
 }
 
+/* Every color on the site goes through these tokens. */
 @theme {
-	--main-bg: #fefefe;
+	--color-paper: #fefefe;
+	--color-ink: var(--color-mauve-800);
+	--color-ink-strong: var(--color-mauve-900);
+	--color-rule: var(--color-mauve-300);
+	--color-muted: var(--color-mauve-600);
+	--color-faint: var(--color-mauve-500);
+	--color-accent: var(--color-sky-700);
+	--color-code: var(--color-mauve-100);
 }
 
 @layer base {
 	body {
 		font-family: var(--font-text);
-		background-color: var(--main-bg);
+		background-color: var(--color-paper);
 
-		@apply text-mauve-800;
+		@apply text-ink;
 	}
 
 	h1,

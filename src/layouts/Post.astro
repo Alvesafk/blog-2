@@ -13,12 +13,12 @@ const { slug, title, description, createdAt, updatedAt, tags, readTime } = Astro
 
 <Public pageTitle={title} description={description} type="article">
 	<article class="max-w-3xl mx-auto px-4 pb-12">
-		<a href="/post" class="text-xs uppercase tracking-widest hover:text-sky-700 hover:underline">&larr; The Archive</a>
-		<p class="mt-4 flex flex-wrap gap-x-3 text-xs uppercase tracking-widest text-sky-700">
+		<a href="/post" class="text-xs uppercase tracking-widest hover:text-accent hover:underline">&larr; The Archive</a>
+		<p class="mt-4 flex flex-wrap gap-x-3 text-xs uppercase tracking-widest text-accent">
 			{tags.map((tag) => <a href={`/tag/${tagSlug(tag)}`} class="hover:underline">{tag}</a>)}
 		</p>
 		<h2 class="mt-1 text-4xl leading-tight md:text-6xl">{title}</h2>
-		<p class="mt-4 border-y border-mauve-900 py-2 text-sm italic">
+		<p class="mt-4 border-y border-ink-strong py-2 text-sm italic">
 			By Alves &middot; <FormattedDate date={createdAt} />
 			{updatedAt && <> &middot; Updated <FormattedDate date={updatedAt} /></>}
 			&middot; {readTime} min read
@@ -46,7 +46,7 @@ const { slug, title, description, createdAt, updatedAt, tags, readTime } = Astro
 
 		h2 {
 			font-size: var(--text-3xl);
-			border-bottom: 2px solid var(--color-mauve-900);
+			border-bottom: 2px solid var(--color-ink-strong);
 			padding-bottom: calc(var(--spacing) * 1);
 		}
 
@@ -74,7 +74,7 @@ const { slug, title, description, createdAt, updatedAt, tags, readTime } = Astro
 		}
 
 		a {
-			color: var(--color-sky-700);
+			color: var(--color-accent);
 			text-decoration: underline;
 		}
 
@@ -85,14 +85,14 @@ const { slug, title, description, createdAt, updatedAt, tags, readTime } = Astro
 
 		pre {
 			padding: calc(var(--spacing) * 4);
-			border: 1px solid var(--color-mauve-900);
+			border: 1px solid var(--color-ink-strong);
 			font-size: var(--text-sm);
 			overflow-x: auto;
 		}
 
 		:not(pre) > code {
 			font-size: 0.9em;
-			background-color: var(--color-mauve-100);
+			background-color: var(--color-code);
 			padding: 0 calc(var(--spacing) * 1);
 		}
 	}
