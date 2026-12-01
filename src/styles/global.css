@@ -48,9 +48,21 @@
 	}
 }
 
-/* Theme change cross-fade. */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Cross-fade timing for theme and page changes. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
 	animation-duration: 0.4s;
 	animation-timing-function: ease-in-out;
+}
+
+/* Cross-fade between pages; the header stays put. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+header {
+	view-transition-name: header;
 }
