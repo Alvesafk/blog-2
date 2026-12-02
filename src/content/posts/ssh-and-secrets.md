@@ -1,6 +1,6 @@
 ---
 title: "SSH and secrets"
-description: "A post about a mistake and some projects, opsiess."
+description: "*Legacy* A post about a mistake and some projects, opsiess."
 tags: ["Programming", "Life", "Go"]
 createdAt: "Jun 01 2026"
 ---
