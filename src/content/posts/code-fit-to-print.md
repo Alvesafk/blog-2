@@ -19,9 +19,9 @@ At this time i was learning _[Go](https://go.dev)_ and i was feeling the need to
 
 ## The Birth
 
-This blog is made with the _[Astro](https://astro.build)_ framework, it's a content driven framework, it uses minimal _JS_, the bundle is <small>small</small> so it's very performant, the posts are just _Markdown_ files that are built into pages during deploy, and with it i have **0 lines of backend**. For the comments im using _Firebase_ because... it's simple! And that's something i learned recently that the simpler, the better, specially when we are in the beginning of our learning journey we have the tendency of making things harder then they have to be, learning that i decided to do a simple frontend using the most simple and easy to use software ever, like _Vercel_ and _Firebase_.
+This blog is made with the _[Astro](https://astro.build)_ framework, it's a content driven framework, it uses minimal _JS_, the bundle is <small>small</small> so it's very performant, the posts are just _Markdown_ files that are built into pages during deploy, and with it i have **0 lines of backend**. For the comments im using _Firebase_ because... it's simple! And that's something i learned recently that the simpler, the better, specially when we are in the beginning of our learning journey we have the tendency of making things harder than they need to be, learning that i decided to do a simple frontend using the most simple and easy to use software ever, like _Vercel_ and _Firebase_.
 
-I'm happy with how the blog is looking, and i will still work more in it, i still have a lot of ideas on what to build in it, and a lot of post ideas that i postponed because i didn't had my blog anymore, well, now i do, and i will use it a lot.
+I'm happy with how the blog is looking, and i will still work more on it, i still have a lot of ideas on what to build, and a lot of post ideas that i postponed because i didn't had my blog anymore, well, now i do, and i will use it a lot.
 
 See you in the _Web of Lies_,
 
