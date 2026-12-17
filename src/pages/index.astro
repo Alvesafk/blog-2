@@ -6,6 +6,7 @@ import Link from '../components/Link.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import homeImage from '../assets/img/home.jpeg';
 import { getPosts } from '../posts';
+import { NOW } from '../now';
 
 const [lead, ...others] = await getPosts();
 
@@ -67,6 +68,12 @@ const tech = [
 						))}
 					</ul>
 					<Link path="/post" class="text-sm uppercase tracking-widest">All posts &rarr;</Link>
+				</section>
+
+				<section>
+					<h2 class="border-b-2 border-ink-strong pb-1 text-xl uppercase">Late edition</h2>
+					<p class="mt-2 text-sm italic">Coming up next: {NOW.nextPost}</p>
+					<Link path="/now" class="mt-1 inline-block text-sm uppercase tracking-widest">What's happening now &rarr;</Link>
 				</section>
 
 				<section class="border border-ink-strong p-3">

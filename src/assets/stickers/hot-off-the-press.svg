@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+	<g transform="rotate(-12 60 60)" fill="none" stroke="#0369a1" stroke-width="3">
+		<circle cx="60" cy="60" r="52"/>
+		<circle cx="60" cy="60" r="44" stroke-width="1.5"/>
+		<text x="60" y="56" text-anchor="middle" fill="#0369a1" stroke="none" font-family="serif" font-weight="bold" font-size="15">HOT OFF</text>
+		<text x="60" y="74" text-anchor="middle" fill="#0369a1" stroke="none" font-family="serif" font-weight="bold" font-size="15">THE PRESS</text>
+	</g>
+</svg>
