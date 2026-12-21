@@ -1,5 +1,6 @@
 ---
 import Public from '../layouts/Public.astro';
+import Project from '../components/Project.astro'
 import { NOW } from '../now';
 
 const stickers = Object.values(
@@ -20,6 +21,15 @@ const stickers = Object.values(
 
 				<h3 class="mt-8 border-b-2 border-ink-strong pb-1 text-xl uppercase">Thought of the day</h3>
 				<blockquote class="mt-3 border-l-4 border-accent pl-4 text-xl italic">&ldquo;{NOW.thought}&rdquo;</blockquote>
+
+				<h3 class="mt-8 border-b-2 border-ink-strong pb-1 text-xl uppercase">Public Projects</h3>
+				<div class="mt-1">
+					{
+						NOW.projects.map(p =>
+							<Project name={p.name} description={p.description} active={p.active} tags={p.tags} link={p.link}/>
+						)
+					}
+				</div>
 			</section>
 
 			<aside id="radio" data-user={NOW.listenBrainzUser} class="md:pl-8">

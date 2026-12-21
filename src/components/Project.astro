@@ -1,0 +1,24 @@
+---
+interface Props {
+	name: string,
+	active: boolean,
+	description: string,
+	link: string,
+	tags: Array<string>,
+}
+
+const {name, active, description, tags, link} = Astro.props;
+
+function tagsToString(tags: Array<string>): string {
+	return tags.join(' ').trimEnd()
+}
+---
+
+<div class="border-2 border-ink-strong mb-2 p-2">
+	<header class="flex justify-between">
+		<h2 class="text-base hover:text-accent transition-all duration-200"><a href={link} target="_blank">{name}</a></h2>
+		<i class="text-accent">{active ? <Fragment set:html={'&#9733;'} /> : ''}</i>
+	</header>
+	<p class="text-sm">{description}</p>
+	<small class="text-xs text-accent">{tagsToString(tags)}</small>
+</div>
