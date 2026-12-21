@@ -38,7 +38,8 @@ const stickers = Object.values(
 				<img data-cover alt="" width="250" height="250" class="mt-2 hidden w-full max-w-60 grayscale contrast-125" />
 				<p data-track class="mt-2 text-2xl leading-tight font-display"></p>
 				<p data-artist class="mt-1 italic"></p>
-				<p data-when class="mt-1 text-xs italic text-muted"></p>
+				<p data-when class="mt-1 text-xs italic text-muted border-b border-rule"></p>
+				<p data-count class="mt-2"></p>
 			</aside>
 		</div>
 
@@ -67,6 +68,10 @@ const stickers = Object.values(
 		};
 	};
 
+	type ListenCount = {
+		count: number
+	}
+
 	const radio = document.querySelector<HTMLElement>('#radio')!;
 	const field = (name: string) => radio.querySelector<HTMLElement>(`[data-${name}]`)!;
 	const cover = field('cover') as HTMLImageElement;
@@ -81,6 +86,14 @@ const stickers = Object.values(
 
 		return (await response.json()).payload.listens[0];
 	};
+
+	const listenCount = async (path: string): Promise<ListenCount | undefined> => {
+		const response = await fetch(`${api}/${path}`);
+
+		if (!response.ok) throw new Error(`ListenBrainz answered ${response.status}`);
+
+		return (await response.json()).payload;
+	}
 
 	const covers = new Map<string, Promise<string | undefined>>();
 	async function search(artist: string, track: string) {
@@ -104,7 +117,7 @@ const stickers = Object.values(
 		return covers.get(key)!;
 	}
 
-	async function show(label: string, listen: Listen) {
+	async function show(label: string, listen: Listen, count: number) {
 		const metadata = listen.track_metadata;
 
 		field('label').textContent = label;
@@ -113,6 +126,7 @@ const stickers = Object.values(
 		field('when').textContent = listen.listened_at
 			? new Date(listen.listened_at * 1000).toLocaleString('en-us', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 			: '';
+		field('count').textContent = `${count.toString()} different musics listen so far!`
 
 		const art = await coverFor(metadata);
 		cover.classList.toggle('hidden', !art);
@@ -120,13 +134,18 @@ const stickers = Object.values(
 	}
 
 	async function tune() {
+		const musicsListen = await listenCount('listen-count')
+		let count = 0
+
+		if (!(typeof musicsListen === 'undefined')) count = musicsListen.count
+
 		const playing = await latest('playing-now');
 
-		if (playing) return show('Now playing', playing);
+		if (playing) return show('Now playing', playing, count);
 
 		const last = await latest('listens?count=1');
 
-		if (last) return show('Last played', last);
+		if (last) return show('Last played', last, count);
 
 		field('label').textContent = 'The radio is silent.';
 	}
