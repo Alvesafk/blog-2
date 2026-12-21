@@ -13,6 +13,7 @@
 	"dependencies": {
 		"@astrojs/rss": "^4.0.19",
 		"@astrojs/sitemap": "^3.7.6",
+		"@astrojs/vercel": "^12.0.2",
 		"@tailwindcss/vite": "^4.3.3",
 		"@vercel/analytics": "^2.0.1",
 		"@vercel/speed-insights": "^2.1.1",
