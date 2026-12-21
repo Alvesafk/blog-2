@@ -17,7 +17,7 @@
 		"@tailwindcss/vite": "^4.3.3",
 		"@vercel/analytics": "^2.0.1",
 		"@vercel/speed-insights": "^2.1.1",
-		"astro": "^7.4.2",
+		"astro": "^7.4.7",
 		"firebase": "^13.4.0",
 		"tailwindcss": "^4.3.3"
 	},
