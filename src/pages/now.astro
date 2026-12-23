@@ -126,7 +126,7 @@ const stickers = Object.values(
 		field('when').textContent = listen.listened_at
 			? new Date(listen.listened_at * 1000).toLocaleString('en-us', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 			: '';
-		field('count').textContent = `${count.toString()} different musics listen so far!`
+		field('count').textContent = `${count.toString()} musics listen so far!`
 
 		const art = await coverFor(metadata);
 		cover.classList.toggle('hidden', !art);
