@@ -20,27 +20,27 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.local(),
-			name: "Libron",
-			cssVariable: "--font-libron",
+			name: "Stel",
+			cssVariable: "--font-stel",
 			options: {
 				variants: [
 					{
-						src: ["./src/assets/fonts/Libron-Regular.woff2"],
+						src: ["./src/assets/fonts/Stel-Regular.woff2"],
 						weight: "normal",
 						style: "normal",
 					},
 					{
-						src: ["./src/assets/fonts/Libron-Bold.woff2"],
+						src: ["./src/assets/fonts/Stel-Bold.woff2"],
 						weight: "bold",
 						style: "normal",
 					},
 					{
-						src: ["./src/assets/fonts/Libron-Italic.woff2"],
+						src: ["./src/assets/fonts/Stel-Italic.woff2"],
 						weight: "normal",
 						style: "italic",
 					},
 					{
-						src: ["./src/assets/fonts/Libron-BoldItalic.woff2"],
+						src: ["./src/assets/fonts/Stel-BoldItalic.woff2"],
 						weight: "bold",
 						style: "italic",
 					},
