@@ -42,7 +42,6 @@ function letter(db, uid, data = {}) {
 	batch.set(ref, {
 		author: "Ana",
 		content: "Nice post",
-		uid,
 		createdAt: serverTimestamp(),
 		...data,
 	});
@@ -76,7 +75,6 @@ test("a comment without the stamp is denied", async () => {
 		setDoc(doc(comments(db)), {
 			author: "Ana",
 			content: "Hi",
-			uid: "u1",
 			createdAt: serverTimestamp(),
 		}),
 	);
@@ -87,14 +85,14 @@ test("invalid fields are denied", async () => {
 	await assertFails(letter(db, "u1", { author: "" }));
 	await assertFails(letter(db, "u1", { author: "x".repeat(41) }));
 	await assertFails(letter(db, "u1", { content: "x".repeat(1001) }));
-	await assertFails(letter(db, "u1", { uid: "someone-else" }));
+	await assertFails(letter(db, "u1", { uid: "u1" }));
 	await assertFails(letter(db, "u1", { extra: true }));
 	await assertFails(letter(db, "u1", { createdAt: new Date(0) }));
 });
 
 test("one stamp cannot cover two letters", async () => {
 	const db = env.authenticatedContext("u1").firestore();
-	const data = { author: "Ana", content: "Hi", uid: "u1", createdAt: serverTimestamp() };
+	const data = { author: "Ana", content: "Hi", createdAt: serverTimestamp() };
 	const first = doc(comments(db));
 	const sameIdElsewhere = doc(db, "posts", "other-post", "comments", first.id);
 
@@ -111,7 +109,7 @@ test("restamping inside a batch does not allow a second letter", async () => {
 	const db = env.authenticatedContext("u1").firestore();
 	const batch = writeBatch(db);
 	for (const ref of [doc(comments(db)), doc(comments(db))]) {
-		batch.set(ref, { author: "Ana", content: "Hi", uid: "u1", createdAt: serverTimestamp() });
+		batch.set(ref, { author: "Ana", content: "Hi", createdAt: serverTimestamp() });
 		batch.set(doc(db, "lastComment", "u1"), { at: serverTimestamp(), comment: ref.path });
 	}
 	await assertFails(batch.commit());

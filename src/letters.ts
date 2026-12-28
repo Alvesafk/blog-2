@@ -53,7 +53,7 @@ export async function sendLetter(slug: string, author: string, content: string) 
 
 	const batch = writeBatch(db);
 	const letter = doc(letters(slug));
-	batch.set(letter, { author, content, uid: user.uid, createdAt: serverTimestamp() });
+	batch.set(letter, { author, content, createdAt: serverTimestamp() });
 	batch.set(doc(db, "lastComment", user.uid), { at: serverTimestamp(), comment: letter.path });
 	await batch.commit();
 }
