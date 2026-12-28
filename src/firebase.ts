@@ -9,3 +9,6 @@ export const app = initializeApp({
 	messagingSenderId: "234809004964",
 	appId: "1:234809004964:web:873941d90ec0bea3fc6731",
 });
+
+// Public site key, only valid on the production domain.
+export const RECAPTCHA_KEY = "6LeFGlMuAAAAAGJCIYJ29oYeTOqJUE3XO1z4eK3j";

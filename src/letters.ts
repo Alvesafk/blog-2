@@ -11,7 +11,7 @@ import {
 	writeBatch,
 } from "firebase/firestore/lite";
 
-import { app } from "./firebase";
+import { app, RECAPTCHA_KEY } from "./firebase";
 
 export const AUTHOR_MAX = 40;
 export const CONTENT_MAX = 1000;
@@ -38,8 +38,15 @@ export async function loadLetters(slug: string): Promise<Letter[]> {
 	});
 }
 
+// Loads reCAPTCHA, so it only runs when a letter is sent.
+async function startAppCheck() {
+	const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import("firebase/app-check");
+	initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY) });
+}
+
 // Signs in anonymously, then writes the letter with its rate limit stamp.
 export async function sendLetter(slug: string, author: string, content: string) {
+	if (import.meta.env.PROD) await startAppCheck();
 	const { getAuth, signInAnonymously } = await import("firebase/auth");
 	const auth = getAuth(app);
 	const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
