@@ -26,8 +26,9 @@ const db = getFirestore(app);
 const letters = (slug: string) => collection(db, "posts", slug, "comments");
 
 export async function loadLetters(slug: string): Promise<Letter[]> {
-	const snapshot = await getDocs(query(letters(slug), orderBy("createdAt"), limit(100)));
-	return snapshot.docs.map((entry) => {
+	const newest = query(letters(slug), orderBy("createdAt", "desc"), limit(100));
+	const snapshot = await getDocs(newest);
+	return snapshot.docs.reverse().map((entry) => {
 		const data = entry.data();
 		return {
 			author: String(data.author),
