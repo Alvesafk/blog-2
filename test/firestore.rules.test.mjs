@@ -91,6 +91,16 @@ test("invalid fields are denied", async () => {
 	await assertFails(letter(db, "u1", { createdAt: new Date(0) }));
 });
 
+test("one stamp cannot cover two letters", async () => {
+	const db = env.authenticatedContext("u1").firestore();
+	const batch = writeBatch(db);
+	const data = { author: "Ana", content: "Hi", uid: "u1", createdAt: serverTimestamp() };
+	batch.set(doc(comments(db)), data);
+	batch.set(doc(comments(db)), data);
+	batch.set(doc(db, "lastComment", "u1"), { at: serverTimestamp() });
+	await assertFails(batch.commit());
+});
+
 test("comments cannot be edited", async () => {
 	const db = env.authenticatedContext("u1").firestore();
 	await letter(db, "u1");
