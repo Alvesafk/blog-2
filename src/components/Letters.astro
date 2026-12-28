@@ -124,7 +124,12 @@ const { slug } = Astro.props;
 		button.disabled = true;
 		formStatus.textContent = "Sending to the press...";
 		try {
-			await (await letters()).sendLetter(slug, author, content);
+			const { isReserved, sendLetter } = await letters();
+			if (isReserved(author)) {
+				formStatus.textContent = "That name is reserved for the editor.";
+				return;
+			}
+			await sendLetter(slug, author, content);
 			form.reset();
 			formStatus.textContent = "Your letter was printed.";
 			await render();

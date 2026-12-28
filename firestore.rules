@@ -16,6 +16,7 @@ service cloud.firestore {
 				&& request.resource.data.author is string
 				&& request.resource.data.author.size() >= 1
 				&& request.resource.data.author.size() <= 40
+				&& request.resource.data.author.lower().replace('[^a-z0-9]', '') != 'alvesafk'
 				&& request.resource.data.content is string
 				&& request.resource.data.content.size() >= 1
 				&& request.resource.data.content.size() <= 1000

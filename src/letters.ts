@@ -16,6 +16,10 @@ import { app, RECAPTCHA_KEY } from "./firebase";
 export const AUTHOR_MAX = 40;
 export const CONTENT_MAX = 1000;
 
+// Same check as firestore.rules, the owner signs letters from the console.
+export const isReserved = (author: string) =>
+	author.toLowerCase().replace(/[^a-z0-9]/g, "") === "alvesafk";
+
 export interface Letter {
 	author: string;
 	content: string;

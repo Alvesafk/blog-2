@@ -90,6 +90,14 @@ test("invalid fields are denied", async () => {
 	await assertFails(letter(db, "u1", { createdAt: new Date(0) }));
 });
 
+test("the name of the blog owner is reserved", async () => {
+	const db = env.authenticatedContext("u1").firestore();
+	for (const author of ["Alvesafk", "ALVESAFK", " alves afk ", "Alvesafk.", "Alves\u200bafk"]) {
+		await assertFails(letter(db, "u1", { author }));
+	}
+	await assertSucceeds(letter(db, "u1", { author: "Alves" }));
+});
+
 test("one stamp cannot cover two letters", async () => {
 	const db = env.authenticatedContext("u1").firestore();
 	const data = { author: "Ana", content: "Hi", createdAt: serverTimestamp() };
