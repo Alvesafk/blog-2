@@ -38,14 +38,15 @@ const comments = (db) => collection(db, "posts", "my-post", "comments");
 
 function letter(db, uid, data = {}) {
 	const batch = writeBatch(db);
-	batch.set(doc(comments(db)), {
+	const ref = doc(comments(db));
+	batch.set(ref, {
 		author: "Ana",
 		content: "Nice post",
 		uid,
 		createdAt: serverTimestamp(),
 		...data,
 	});
-	batch.set(doc(db, "lastComment", uid), { at: serverTimestamp() });
+	batch.set(doc(db, "lastComment", uid), { at: serverTimestamp(), comment: ref.path });
 	return batch.commit();
 }
 
@@ -93,11 +94,26 @@ test("invalid fields are denied", async () => {
 
 test("one stamp cannot cover two letters", async () => {
 	const db = env.authenticatedContext("u1").firestore();
-	const batch = writeBatch(db);
 	const data = { author: "Ana", content: "Hi", uid: "u1", createdAt: serverTimestamp() };
-	batch.set(doc(comments(db)), data);
-	batch.set(doc(comments(db)), data);
-	batch.set(doc(db, "lastComment", "u1"), { at: serverTimestamp() });
+	const first = doc(comments(db));
+	const sameIdElsewhere = doc(db, "posts", "other-post", "comments", first.id);
+
+	for (const second of [doc(comments(db)), sameIdElsewhere]) {
+		const batch = writeBatch(db);
+		batch.set(first, data);
+		batch.set(second, data);
+		batch.set(doc(db, "lastComment", "u1"), { at: serverTimestamp(), comment: first.path });
+		await assertFails(batch.commit());
+	}
+});
+
+test("restamping inside a batch does not allow a second letter", async () => {
+	const db = env.authenticatedContext("u1").firestore();
+	const batch = writeBatch(db);
+	for (const ref of [doc(comments(db)), doc(comments(db))]) {
+		batch.set(ref, { author: "Ana", content: "Hi", uid: "u1", createdAt: serverTimestamp() });
+		batch.set(doc(db, "lastComment", "u1"), { at: serverTimestamp(), comment: ref.path });
+	}
 	await assertFails(batch.commit());
 });
 

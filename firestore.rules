@@ -10,7 +10,7 @@ service cloud.firestore {
 			allow get: if true;
 			allow list: if request.query.limit <= 100;
 
-			// Comment must be written in the same batch as its lastComment stamp.
+			// Comment must be written in the same batch as the lastComment stamp that names it.
 			allow create: if request.auth != null
 				&& request.resource.data.keys().hasOnly(['author', 'content', 'uid', 'createdAt'])
 				&& request.resource.data.author is string
@@ -21,7 +21,8 @@ service cloud.firestore {
 				&& request.resource.data.content.size() <= 1000
 				&& request.resource.data.uid == request.auth.uid
 				&& request.resource.data.createdAt == request.time
-				&& stamp().data.at == request.time;
+				&& stamp().data.at == request.time
+				&& stamp().data.comment == 'posts/' + slug + '/comments/' + id;
 
 			allow update, delete: if false;
 		}
@@ -30,10 +31,14 @@ service cloud.firestore {
 		match /lastComment/{uid} {
 			allow read: if false;
 			allow create: if request.auth.uid == uid
-				&& request.resource.data.keys().hasOnly(['at'])
+				&& request.resource.data.keys().hasOnly(['at', 'comment'])
+				&& request.resource.data.comment is string
+				&& request.resource.data.comment.size() <= 300
 				&& request.resource.data.at == request.time;
 			allow update: if request.auth.uid == uid
-				&& request.resource.data.keys().hasOnly(['at'])
+				&& request.resource.data.keys().hasOnly(['at', 'comment'])
+				&& request.resource.data.comment is string
+				&& request.resource.data.comment.size() <= 300
 				&& request.resource.data.at == request.time
 				&& request.time > resource.data.at + duration.value(30, 's');
 			allow delete: if false;

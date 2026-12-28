@@ -44,7 +44,8 @@ export async function sendLetter(slug: string, author: string, content: string) 
 	const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
 
 	const batch = writeBatch(db);
-	batch.set(doc(letters(slug)), { author, content, uid: user.uid, createdAt: serverTimestamp() });
-	batch.set(doc(db, "lastComment", user.uid), { at: serverTimestamp() });
+	const letter = doc(letters(slug));
+	batch.set(letter, { author, content, uid: user.uid, createdAt: serverTimestamp() });
+	batch.set(doc(db, "lastComment", user.uid), { at: serverTimestamp(), comment: letter.path });
 	await batch.commit();
 }
